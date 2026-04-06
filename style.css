@@ -1,0 +1,488 @@
+/* ═══════════════════════════════════════════════════
+   Netflix India — style.css
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  --netflix-red: #E50914;
+  --netflix-dark: #141414;
+  --card-bg: #222;
+  --text-muted-custom: #8c8c8c;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--netflix-dark);
+  color: #fff;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAVBAR ─── */
+.netflix-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+}
+
+.netflix-logo {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 900;
+  color: var(--netflix-red);
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  font-style: italic;
+  text-decoration: none;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: clamp(0.72rem, 1.5vw, 0.85rem);
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.lang-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+.lang-btn .lang-label { display: inline; }
+
+.sign-in-btn {
+  background: var(--netflix-red);
+  color: #fff;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 3px;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.sign-in-btn:hover { background: #b00610; }
+
+/* ─── HERO ─── */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 4px;
+  transform: rotate(-8deg) scale(1.3);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.hero-bg-grid .tile {
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hero-bg-grid .tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 20, 20, 0.2) 0%,
+    rgba(20, 20, 20, 0.7) 50%,
+    rgba(20, 20, 20, 1) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: clamp(1.6rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-content p {
+  font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+  margin-bottom: 26px;
+  color: #e5e5e5;
+  font-weight: 400;
+}
+
+.finish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--netflix-red);
+  color: #fff;
+  border: none;
+  padding: clamp(12px, 2vw, 16px) clamp(20px, 4vw, 36px);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  text-decoration: none;
+}
+
+.finish-btn:hover {
+  background: #b00610;
+  transform: scale(1.03);
+  color: #fff;
+}
+
+.finish-btn i { font-size: 0.9em; }
+
+/* ─── SEPARATOR ─── */
+.section-divider {
+  height: 8px;
+  background: #222;
+  border-top: 3px solid #333;
+  border-bottom: 3px solid #333;
+}
+
+/* ─── TRENDING NOW ─── */
+.trending-section {
+  background: #000;
+  padding: clamp(30px, 5vw, 50px) clamp(16px, 4vw, 40px);
+}
+
+.trending-section h2 {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.trending-carousel-wrapper {
+  position: relative;
+}
+
+.trending-track {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.trending-card {
+  position: relative;
+  min-width: clamp(120px, 18vw, 180px);
+  max-width: clamp(120px, 18vw, 180px);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.trending-card:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.trending-card img {
+  width: 100%;
+  height: clamp(170px, 25vw, 260px);
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+.trending-rank {
+  position: absolute;
+  bottom: -10px;
+  left: -8px;
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 3px #fff;
+  text-shadow: 4px 4px 0 #000;
+  z-index: 2;
+  user-select: none;
+  opacity: 0.9;
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: clamp(32px, 5vw, 44px);
+  height: clamp(60px, 10vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.carousel-nav-btn:hover { background: rgba(0, 0, 0, 0.95); }
+.carousel-nav-btn.prev { left: -16px; }
+.carousel-nav-btn.next { right: -16px; }
+.carousel-nav-btn i { font-size: clamp(0.7rem, 1.5vw, 1rem); }
+
+/* ─── MORE REASONS ─── */
+.reasons-section {
+  background: #000;
+  padding: clamp(30px, 5vw, 60px) clamp(16px, 4vw, 40px);
+}
+
+.reasons-section h2 {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.reason-card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 32px) clamp(16px, 2.5vw, 28px);
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.reason-card h4 {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  z-index: 2;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.reason-card p {
+  font-size: clamp(0.8rem, 1.5vw, 0.85rem);
+  color: #ccc;
+  line-height: 1.5;
+  z-index: 2;
+  position: relative;
+}
+
+.reason-icon {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* ─── FAQ ─── */
+.faq-section {
+  background: #000;
+  padding: clamp(30px, 5vw, 60px) clamp(16px, 4vw, 40px);
+}
+
+.faq-section h2 {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.faq-item {
+  background: #2d2d2d;
+  margin-bottom: 6px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  border-radius: 2px;
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(16px, 3vw, 22px) clamp(16px, 3vw, 24px);
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  font-weight: 400;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+
+.faq-header i {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.faq-header.open i { transform: rotate(45deg); }
+
+.faq-body {
+  display: none;
+  padding: 0 clamp(16px, 3vw, 24px) clamp(16px, 3vw, 22px);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  color: #eee;
+  line-height: 1.6;
+  border-top: 1px solid #444;
+}
+
+.faq-body.show { display: block; }
+
+/* ─── FOOTER CTA ─── */
+.footer-cta {
+  background: #000;
+  padding: clamp(24px, 4vw, 40px) clamp(16px, 4vw, 40px);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #000;
+  padding: clamp(24px, 4vw, 40px) clamp(16px, 4vw, 40px);
+  border-top: 1px solid #333;
+}
+
+footer > p {
+  color: var(--text-muted-custom);
+  font-size: clamp(0.78rem, 1.8vw, 0.85rem);
+  margin-bottom: 20px;
+}
+
+footer > p a { display: inline !important; }
+
+footer a {
+  color: #aaa;
+  text-decoration: underline;
+  font-size: clamp(0.72rem, 1.5vw, 0.8rem);
+  display: block;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+
+footer a:hover { color: #fff; }
+
+.footer-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #aaa;
+  background: transparent;
+  color: #aaa;
+  padding: 7px 16px;
+  border-radius: 3px;
+  font-size: clamp(0.78rem, 1.5vw, 0.85rem);
+  cursor: pointer;
+  margin: 16px 0;
+}
+
+.footer-brand {
+  color: var(--text-muted-custom);
+  font-size: clamp(0.72rem, 1.5vw, 0.8rem);
+  margin-top: 16px;
+}
+
+/* ─── RESPONSIVE: SMALL MOBILE (≤480px) ─── */
+@media (max-width: 480px) {
+  .netflix-nav { padding: 14px 16px; }
+
+  .lang-btn .lang-label { display: none; }
+  .lang-btn { padding: 5px 8px; gap: 3px; }
+
+  .hero-bg-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+  }
+
+  .trending-card {
+    min-width: 130px;
+    max-width: 130px;
+  }
+
+  .trending-rank {
+    font-size: 4.5rem;
+    -webkit-text-stroke: 2px #fff;
+  }
+
+  .carousel-nav-btn.prev { left: -10px; }
+  .carousel-nav-btn.next { right: -10px; }
+
+  .reason-card { min-height: 160px; }
+}
+
+/* ─── RESPONSIVE: VERY SMALL (≤360px) ─── */
+@media (max-width: 360px) {
+  .trending-card {
+    min-width: 110px;
+    max-width: 110px;
+  }
+}
+
+/* ─── RESPONSIVE: TABLET (481px–768px) ─── */
+@media (min-width: 481px) and (max-width: 768px) {
+  .netflix-nav { padding: 16px 24px; }
+
+  .trending-card {
+    min-width: 150px;
+    max-width: 150px;
+  }
+}
+
+/* ─── RESPONSIVE: DESKTOP (≥1200px) ─── */
+@media (min-width: 1200px) {
+  .trending-card {
+    min-width: 180px;
+    max-width: 180px;
+  }
+}
